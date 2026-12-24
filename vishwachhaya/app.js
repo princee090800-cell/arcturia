@@ -1,9 +1,11 @@
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* loader */
 const loader=document.getElementById('loader');
-if(loader&&!RM){document.body.classList.add('loading');
-const hide=()=>{loader.classList.add('done');document.body.classList.remove('loading');setTimeout(()=>loader.remove(),700)};
-addEventListener('load',()=>setTimeout(hide,1100));setTimeout(hide,2600)}
+const loaderSeen=document.documentElement.classList.contains('loader-seen');
+if(loader&&!RM&&!loaderSeen){document.body.classList.add('loading');
+let hidden=false;
+const hide=()=>{if(hidden)return;hidden=true;loader.classList.add('done');document.body.classList.remove('loading');setTimeout(()=>loader.remove(),450)};
+addEventListener('load',()=>setTimeout(hide,650),{once:true});setTimeout(hide,800)}
 else if(loader)loader.remove();
 /* hero headline word stagger */
 const h1=document.querySelector('.hero h1');
