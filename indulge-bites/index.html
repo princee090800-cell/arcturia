@@ -711,20 +711,22 @@ if(statsEl){
  .reveal,.reveal-l,.reveal-r{transform:translateY(28px)}
  .reveal.in,.reveal-l.in,.reveal-r.in{transform:none}
  /* panels: horizontal expanding row, like desktop */
- .panels{flex-direction:row;height:610px;gap:8px}
+ .panels{flex-direction:row;height:430px;gap:7px}
  .panel{height:auto;flex:1;border-radius:16px;transition:flex .9s cubic-bezier(.76,0,.24,1)}
  .panel.active{height:auto;flex:4.6}
- .panel-num{top:16px;left:50%;transform:translateX(-50%);font-size:15px}
- .panel.active .panel-num{left:20px;transform:none}
- .panel-vert{writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);left:50%;bottom:22px;font-size:17px;letter-spacing:.04em}
- .panel-body{min-width:0;padding:20px 18px}
- .panel-body .cat{font-size:8.5px;letter-spacing:.34em}
- .panel-body h3{font-size:27px;margin:7px 0 2px;line-height:1.08}
- .panel-body h4{font-size:16px;margin-bottom:9px}
- .panel-body p{font-size:13px;line-height:1.6}
- .tags{gap:6px;margin:13px 0 15px}
- .tags span{padding:5px 10px;font-size:9px;letter-spacing:.12em}
- .panel-link{font-size:10.5px;letter-spacing:.22em}
+ .panel img{object-fit:cover;object-position:center}
+ .panel.active img{transform:scale(1.02)}
+ .panel-num{top:14px;left:50%;transform:translateX(-50%);font-size:14px}
+ .panel.active .panel-num{left:18px;transform:none}
+ .panel-vert{writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);left:50%;bottom:16px;font-size:15px;letter-spacing:.04em}
+ .panel-body{min-width:0;padding:16px}
+ .panel-body .cat{font-size:8px;letter-spacing:.3em}
+ .panel-body h3{font-size:23px;margin:6px 0 2px;line-height:1.08}
+ .panel-body h4{font-size:14.5px;margin-bottom:7px;line-height:1.3}
+ .panel-body p{font-size:12px;line-height:1.5}
+ .tags{gap:5px;margin:10px 0 12px}
+ .tags span{padding:4px 8px;font-size:8px;letter-spacing:.08em}
+ .panel-link{font-size:10px;letter-spacing:.18em}
  /* menu tools: chips one horizontal scroll row */
  .menu-tools{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:4px 2px 12px;margin-bottom:26px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  .menu-tools::-webkit-scrollbar{display:none}
@@ -800,9 +802,9 @@ if(statsEl){
  .wrap,.hero-in{width:calc(100% - 32px)}
  .hero h1{font-size:clamp(37px,11.8vw,44px)}
  .hero-cta .btn{font-size:9.8px;letter-spacing:.12em}
- .panels{height:600px}
- .panel-body{padding:18px 15px}
- .panel-body h3{font-size:24px}
+ .panels{height:410px}
+ .panel-body{padding:15px 14px}
+ .panel-body h3{font-size:21px}
  .dish .ph{height:104px}
  .ibo .ibo-name{font-size:14px}
  .ibo .ibo-logo{inline-size:38px}
