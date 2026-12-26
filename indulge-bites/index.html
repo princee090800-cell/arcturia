@@ -120,6 +120,13 @@ section{padding:118px 0}
 .tags span{border:1px solid rgba(246,196,107,.55);color:#ffe9c4;border-radius:999px;padding:7px 15px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
 .panel-link{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700}
 .panel-link:hover{color:#fff}
+
+/* animated gold underline — same hand-drawn swish as Ready to indulge */
+h2 em.sw,blockquote em.sw{position:relative;display:inline-block}
+.gold-swish{position:absolute;left:-1%;bottom:-.17em;width:102%;height:.19em;overflow:visible;transform:rotate(-1deg);color:var(--gold2);pointer-events:none}
+.in .gold-swish path{stroke-dasharray:1;animation:gold-sign 1.15s .35s cubic-bezier(.22,1,.36,1) both}
+@keyframes gold-sign{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.gold-swish path{stroke-dashoffset:0!important}}
 </style>
 <style>
 /* Indulge Bites — the ordering section. Fraunces and DM Sans already exist on the host page. */
@@ -295,7 +302,7 @@ body.ibo-in-view .sticky-order {display:none!important}
 <div class="marquee" aria-hidden="true"><div class="sheen"></div><div class="mq-track" id="mq1"></div></div>
 
 <section id="menu"><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">Our Menu</div><h2>Four Unique <em>Experiences</em></h2><p>Hover or tap a panel — each collection carries its own character, from blistered stone-baked crusts to burgers smashed to order.</p></div>
+<div class="sec-head reveal"><div class="eyebrow">Our Menu</div><h2>Four Unique <em class="sw">Experiences<svg class="gold-swish" viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true"><path d="M5 23C92 2 248 -3 340 10Q274 6 215 15" pathLength="1" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h2><p>Hover or tap a panel — each collection carries its own character, from blistered stone-baked crusts to burgers smashed to order.</p></div>
 <div class="panels reveal" id="panels"></div>
 </div></section>
 <style>
@@ -404,7 +411,7 @@ section{padding:80px 0}.hero-in{padding:140px 0 110px}.hero-side{display:none}
 </style>
 
 <section style="padding-top:20px"><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">Menu Highlights</div><h2>Signatures Worth <em>Returning For</em></h2><p>A first taste of the menu. Prices, availability and allergens are confirmed on the ordering partner's page.</p></div>
+<div class="sec-head reveal"><div class="eyebrow">Menu Highlights</div><h2>Signatures Worth <em class="sw">Returning For<svg class="gold-swish" viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true"><path d="M5 23C92 2 248 -3 340 10Q274 6 215 15" pathLength="1" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h2><p>A first taste of the menu. Prices, availability and allergens are confirmed on the ordering partner's page.</p></div>
 <div class="menu-tools reveal"><input id="search" type="search" placeholder="Search a dish… e.g. Alfredo" aria-label="Search dishes">
 <button class="chip on" data-f="all">All</button><button class="chip" data-f="pizza">Pizza</button><button class="chip" data-f="pasta">Pasta</button><button class="chip" data-f="burgers">Burgers</button><button class="chip" data-f="fries">Loaded Fries</button></div>
 <div class="dish-grid" id="dishGrid"></div>
@@ -416,7 +423,7 @@ section{padding:80px 0}.hero-in{padding:140px 0 110px}.hero-side{display:none}
 <div class="story-badge"><b>Firth Park</b><span>Sheffield · S5 6WT</span></div></div>
 <div class="story-copy reveal-r">
 <div class="eyebrow">Our Story</div>
-<h2>Not Just a Takeaway —<br><em>A Little Luxury,</em> Every Night</h2>
+<h2>Not Just a Takeaway —<br><em class="sw">A Little Luxury,<svg class="gold-swish" viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true"><path d="M5 23C92 2 248 -3 340 10Q274 6 215 15" pathLength="1" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></em> Every Night</h2>
 <p>Indulge Bites brings a touch of occasion to Firth Park: pizzas blistered in the stone oven, pasta folded through rich sauces, burgers smashed for that crisp edge, and fries loaded without restraint.</p>
 <p>Four collections, one philosophy — generous flavour, presented beautifully, and ready when the craving calls. Follow the journey on Instagram at <a href="https://www.instagram.com/indulgesbites/" target="_blank" rel="noopener" style="color:var(--plum);font-weight:700">@indulgesbites</a>.</p>
 <div class="stats">
@@ -427,17 +434,17 @@ section{padding:80px 0}.hero-in{padding:140px 0 110px}.hero-side{display:none}
 </div></div></div></section>
 
 <section class="gallery" id="gallery">
-<div class="sec-head reveal"><div class="eyebrow">#IndulgeBites</div><h2>Moments From <em>Our Kitchen</em></h2></div>
+<div class="sec-head reveal"><div class="eyebrow">#IndulgeBites</div><h2>Moments From <em class="sw">Our Kitchen<svg class="gold-swish" viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true"><path d="M5 23C92 2 248 -3 340 10Q274 6 215 15" pathLength="1" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h2></div>
 <div class="g-row a" id="gA"></div><div class="g-row b" id="gB"></div>
 </section>
 
 <section class="quote"><div class="wrap reveal">
-<blockquote>“Food is not just eating. <em>It's an experience</em> — one worth indulging in.”</blockquote>
+<blockquote>“Food is not just eating. <em class="sw">It's an experience<svg class="gold-swish" viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true"><path d="M5 23C92 2 248 -3 340 10Q274 6 215 15" pathLength="1" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></em> — one worth indulging in.”</blockquote>
 <cite>The Philosophy of Indulge Bites</cite>
 </div></section>
 
 <section><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">The Indulge Way</div><h2>Crafted With <em>Intention</em></h2></div>
+<div class="sec-head reveal"><div class="eyebrow">The Indulge Way</div><h2>Crafted With <em class="sw">Intention<svg class="gold-swish" viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true"><path d="M5 23C92 2 248 -3 340 10Q274 6 215 15" pathLength="1" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h2></div>
 <div class="pillars">
 <div class="pillar reveal"><div class="no">01</div><h3>Stone-Baked</h3><p>Pizzas finished for a golden, blistered crust — the way a proper pizza should arrive.</p></div>
 <div class="pillar reveal"><div class="no">02</div><h3>Fresh Pasta</h3><p>Creamy Alfredo, rich Bolognese and more, folded through sauce in every forkful.</p></div>
@@ -524,7 +531,7 @@ section{padding:80px 0}.hero-in{padding:140px 0 110px}.hero-side{display:none}
 <section id="visit"><div class="wrap visit-grid">
 <div class="visit-copy reveal-l">
 <div class="eyebrow" style="color:var(--gold2)">Visit Us</div>
-<h2>Find Us in<br><em>Firth Park</em></h2>
+<h2>Find Us in<br><em class="sw">Firth Park<svg class="gold-swish" viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true"><path d="M5 23C92 2 248 -3 340 10Q274 6 215 15" pathLength="1" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h2>
 <p>We're proud to call Firth Park home. Pop by the neighbourhood, or let dinner come to you through our delivery partners.</p>
 <div class="addr">93 Firth Park Road<br>Sheffield S5 6WT</div>
 <div class="hero-cta" style="opacity:1;animation:none">
@@ -535,7 +542,7 @@ section{padding:80px 0}.hero-in{padding:140px 0 110px}.hero-side{display:none}
 </div></section>
 
 <section style="padding-top:20px"><div class="wrap">
-<div class="sec-head reveal"><div class="eyebrow">Good to Know</div><h2>Questions, <em>Answered</em></h2></div>
+<div class="sec-head reveal"><div class="eyebrow">Good to Know</div><h2>Questions, <em class="sw">Answered<svg class="gold-swish" viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true"><path d="M5 23C92 2 248 -3 340 10Q274 6 215 15" pathLength="1" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h2></div>
 <div class="faq reveal">
 <details><summary>Where is Indulge Bites?</summary><p>You'll find us at 93 Firth Park Road, Sheffield S5 6WT, in the heart of Firth Park.</p></details>
 <details><summary>How do I order?</summary><p>Order online through Uber Eats or Foodhub using the links above — the full live menu, prices and delivery coverage are confirmed on the partner's page.</p></details>
@@ -546,7 +553,7 @@ section{padding:80px 0}.hero-in{padding:140px 0 110px}.hero-side{display:none}
 
 <section class="circle"><div class="wrap reveal">
 <div class="eyebrow" style="justify-content:center;color:var(--gold2)">Stay Connected</div>
-<h2>Join Our <em>Inner Circle</em></h2>
+<h2>Join Our <em class="sw">Inner Circle<svg class="gold-swish" viewBox="0 0 350 28" preserveAspectRatio="none" aria-hidden="true"><path d="M5 23C92 2 248 -3 340 10Q274 6 215 15" pathLength="1" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h2>
 <p>New dishes, seasonal specials and first looks — served fresh on Instagram. No spam, ever.</p>
 <a class="btn btn-gold" href="https://www.instagram.com/indulgesbites/" target="_blank" rel="noopener">Follow @indulgesbites →</a>
 </div></section>
