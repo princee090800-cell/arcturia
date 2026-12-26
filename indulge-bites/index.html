@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indulge Bites — Luxury Menu | Sheffield</title>
+<meta name="description" content="Indulge Bites, Firth Park, Sheffield. 100% Halal smash burgers, fresh pasta, stone-baked 12 inch pizza and loaded fries. Order tonight.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,sans-serif;background:#170a2e;color:#f5efff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+#loader{position:fixed;inset:0;background:#170a2e;z-index:99;display:grid;place-items:center;transition:.6s}
+#loader b{font-family:Fraunces,serif;font-size:34px;color:#e9c46a;animation:pulse 1s infinite alternate}
+@keyframes pulse{to{opacity:.4;transform:scale(.97)}}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:linear-gradient(#170a2ee6,#170a2e00)}
+.logo{font-family:Fraunces,serif;font-size:26px}.logo span{color:#e9c46a;font-style:italic}
+nav{display:flex;gap:26px;font-size:14px;font-weight:600}@media(max-width:700px){nav{display:none}}
+.btn{background:#e9c46a;color:#2a1450;padding:13px 24px;border-radius:99px;font-weight:700;display:inline-block;transition:.3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px #e9c46a55}
+.btn.ghost{background:transparent;color:#f5efff;border:1px solid #ffffff66}
+.hero{min-height:100vh;display:grid;align-items:center;padding:130px 5vw 70px;position:relative;background:radial-gradient(900px 500px at 85% 15%,#6d28d955,transparent),radial-gradient(700px 500px at 10% 90%,#e9c46a22,transparent)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.badge{display:inline-block;border:1px solid #e9c46a;color:#e9c46a;padding:7px 16px;border-radius:99px;font-size:12px;letter-spacing:2px;font-weight:700}
+h1{font-family:Fraunces,serif;font-size:clamp(48px,7vw,92px);line-height:1.02;margin:22px 0}
+h1 em{color:#e9c46a}
+.hero p{font-size:18px;line-height:1.7;color:#d9cdf5;max-width:540px}
+.cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.hero-img{border-radius:28px;overflow:hidden;box-shadow:0 40px 80px #0008;animation:float 5s ease-in-out infinite}
+.hero-img img{height:560px;width:100%;object-fit:cover}@media(max-width:900px){.hero-img img{height:360px}}
+@keyframes float{50%{transform:translateY(-14px) rotate(.5deg)}}
+.marquee{background:#e9c46a;color:#2a1450;font-weight:800;letter-spacing:2px;padding:14px 0;overflow:hidden;white-space:nowrap}
+.marquee div{display:inline-block;animation:scroll 22s linear infinite}@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:100px 5vw}.kicker{color:#e9c46a;letter-spacing:3px;font-size:12px;font-weight:800}
+h2{font-family:Fraunces,serif;font-size:clamp(36px,5vw,60px);margin:14px 0 16px}h2 em{color:#e9c46a}
+.sub{color:#d9cdf5;line-height:1.7;max-width:640px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin-top:48px}
+.card{background:#221040;border:1px solid #ffffff1a;border-radius:24px;overflow:hidden;transition:.35s}
+.card:hover{transform:translateY(-10px);border-color:#e9c46a88}
+.card img{height:220px;width:100%;object-fit:cover}.card div{padding:24px}
+.card h3{font-family:Fraunces,serif;font-size:26px;margin-bottom:8px}.card p{color:#cbbcf0;line-height:1.65;font-size:15px}
+.tag{color:#e9c46a;font-size:11px;letter-spacing:2px;font-weight:800}
+.why{background:#f7f0ff;color:#241040}.why .sub{color:#55456e}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:44px}
+.pillar{background:#fff;border-radius:22px;padding:30px;box-shadow:0 16px 40px #3b1d6e14}
+.pillar b{font-family:Fraunces,serif;font-size:22px;display:block;margin-bottom:10px}.pillar p{color:#5a4a75;line-height:1.65;font-size:15px}
+.order{text-align:center;background:radial-gradient(800px 400px at 50% 0,#6d28d966,transparent)}
+.platforms{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.platforms span{border:1px solid #ffffff44;padding:14px 28px;border-radius:99px;font-weight:700}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}@media(max-width:900px){.visit{grid-template-columns:1fr}}
+.info{background:#221040;border:1px solid #ffffff1a;border-radius:24px;padding:34px;line-height:2}
+.info b{color:#e9c46a}
+.reveal{opacity:0;transform:translateY(34px);transition:.8s}.reveal.in{opacity:1;transform:none}
+footer{padding:44px 5vw;border-top:1px solid #ffffff1a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:#bda9e6;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<div id="loader"><b>Indulge <i>Bites</i></b></div>
+<header><a class="logo" href="#">Indulge <span>Bites</span></a>
+<nav><a href="#menu">Luxury Menu</a><a href="#why">Why Us</a><a href="#order">Order</a><a href="#visit">Visit</a></nav>
+<a class="btn" href="#order">Order Tonight</a></header>
+
+<div class="hero"><div class="hero-grid">
+<div><span class="badge">100% HALAL · FIRTH PARK, SHEFFIELD</span>
+<h1>Indulge in <em>every bite.</em></h1>
+<p>Our new luxury menu has arrived — juicy smash burgers in toasted brioche buns, handmade fresh pasta, stone-baked 12″ pizza and loaded fries, crafted to be remembered.</p>
+<div class="cta"><a class="btn" href="#menu">Explore the Menu</a><a class="btn ghost" href="https://www.instagram.com/indulgesbites/" target="_blank" rel="noopener">@indulgesbites</a></div></div>
+<div class="hero-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&q=80" alt="Smash burger"></div>
+</div></div>
+
+<div class="marquee"><div>SMASH BURGERS ✦ FRESH PASTA ✦ STONE-BAKED 12″ PIZZA ✦ LOADED FRIES ✦ 100% HALAL ✦ SMASH BURGERS ✦ FRESH PASTA ✦ STONE-BAKED 12″ PIZZA ✦ LOADED FRIES ✦ 100% HALAL ✦&nbsp;</div></div>
+
+<section id="menu"><span class="kicker">THE LUXURY MENU</span>
+<h2>Crafted flavours, <em>served tonight.</em></h2>
+<p class="sub">Four signatures, one standard — finest flavours, made fresh and presented with care.</p>
+<div class="cards">
+<article class="card reveal"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=900&q=80" alt="Smash burger"><div><span class="tag">SIGNATURE</span><h3>Smash Burgers</h3><p>Juicy and flavourful, smashed fresh and served in toasted brioche buns.</p></div></article>
+<article class="card reveal"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=900&q=80" alt="Fresh pasta"><div><span class="tag">HANDMADE</span><h3>Fresh Pasta</h3><p>Handmade perfection — rich sauces, fresh basil and generous cheese.</p></div></article>
+<article class="card reveal"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900&q=80" alt="Stone-baked pizza"><div><span class="tag">STONE-BAKED</span><h3>12″ Pizza</h3><p>Cheesy and crispy, stone-baked to order with a golden crust.</p></div></article>
+<article class="card reveal"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=900&q=80" alt="Loaded fries"><div><span class="tag">LOADED</span><h3>Loaded Fries</h3><p>Golden fries piled high with bold toppings and house sauces.</p></div></article>
+</div></section>
+
+<section class="why" id="why"><span class="kicker">WHY INDULGE BITES</span>
+<h2>Not just a meal — <em>an experience.</em></h2>
+<p class="sub">A luxury menu built on simple promises, kept every night.</p>
+<div class="pillars">
+<div class="pillar reveal"><b>100% Halal</b><p>Every item on the menu is 100% halal — no exceptions, no guesswork.</p></div>
+<div class="pillar reveal"><b>Made Fresh</b><p>Pasta handmade, pizza stone-baked, burgers smashed to order.</p></div>
+<div class="pillar reveal"><b>Luxury Standard</b><p>Finest flavours and presentation that feels like a treat, every time.</p></div>
+<div class="pillar reveal"><b>Open Late</b><p>Serving from 3pm to midnight, so the craving never has to wait.</p></div>
+</div></section>
+
+<section class="order" id="order"><span class="kicker">ORDER TONIGHT</span>
+<h2>Your table is <em>wherever you are.</em></h2>
+<p class="sub" style="margin:auto">Find Indulge Bites on your favourite delivery platform and order in minutes.</p>
+<div class="platforms"><span>Just Eat</span><span>Uber Eats</span><span>Deliveroo</span><span>Foodhub</span></div>
+</section>
+
+<section id="visit"><div class="visit">
+<div><span class="kicker">VISIT US</span><h2>Find us in <em>Firth Park.</em></h2>
+<p class="sub">Come hungry, leave indulged. Follow our latest drops and menu launches on Instagram.</p>
+<div class="cta"><a class="btn" href="https://www.instagram.com/indulgesbites/" target="_blank" rel="noopener">Follow @indulgesbites</a>
+<a class="btn ghost" href="mailto:info@indulgedesserts.uk">Email Us</a></div></div>
+<div class="info reveal">
+<p><b>Address</b><br>93 Firth Park Road, Sheffield S5 6WT</p>
+<p><b>Opening Hours</b><br>3:00 PM – Midnight<br>Closed Tuesdays</p>
+<p><b>Contact</b><br>info@indulgedesserts.uk</p>
+</div></div></section>
+
+<footer><span>© Indulge Bites, Sheffield. 100% Halal.</span><span>Website by Arcturia Studios</span></footer>
+<script>
+if(sessionStorage.getItem('ib-loader'))document.getElementById('loader').remove();
+else{sessionStorage.setItem('ib-loader','1');setTimeout(()=>{const l=document.getElementById('loader');l.style.opacity=0;setTimeout(()=>l.remove(),650)},1100)}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script></body></html>
