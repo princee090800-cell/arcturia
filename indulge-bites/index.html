@@ -619,10 +619,32 @@ const gA=GAL.slice(0,4).map(gCard).join("");const gB=GAL.slice(4).map(gCard).joi
 document.getElementById("gA").innerHTML=gA+gA;
 document.getElementById("gB").innerHTML=gB+gB+gB;
 /* reveal + counters */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");
-e.target.querySelectorAll("[data-count]").forEach(el=>{const end=+el.dataset.count;let v=0;const t=setInterval(()=>{v++;el.textContent=v;if(v>=end)clearInterval(t)},90)});
-io.unobserve(e.target)}),{threshold:.14});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");io.unobserve(e.target)}),{threshold:.14});
 document.querySelectorAll(".reveal,.reveal-l,.reveal-r").forEach(el=>io.observe(el));
+/* gentle premium stat counters: start only when stats themselves are visible */
+const statsEl=document.querySelector(".stats");
+if(statsEl){
+ const runCounters=()=>{
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  statsEl.querySelectorAll("[data-count]").forEach((el,i)=>{
+   const end=+el.dataset.count;
+   if(reduce){el.textContent=end;return}
+   const dur=1800,delay=i*140;let start=null;
+   const step=ts=>{
+    if(start===null)start=ts;
+    const t=Math.min(Math.max((ts-start-delay)/dur,0),1);
+    const eased=1-Math.pow(1-t,3);
+    el.textContent=Math.round(end*eased);
+    if(t<1)requestAnimationFrame(step);else el.textContent=end;
+   };
+   requestAnimationFrame(step);
+  });
+ };
+ if("IntersectionObserver" in window){
+  const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){runCounters();sio.disconnect()}}),{threshold:.45});
+  sio.observe(statsEl);
+ }else runCounters();
+}
 </script>
 <script>
 (() => {
