@@ -72,11 +72,21 @@ header.scrolled{background:rgba(255,248,238,.92);backdrop-filter:blur(14px);colo
 .scroll-cue:after{content:"";display:block;width:1px;height:44px;background:linear-gradient(var(--gold),transparent);margin:10px auto 0;animation:drip 1.8s ease infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 /* marquee */
-.marquee{background:var(--gold);color:var(--night);overflow:hidden;padding:15px 0;border-block:1px solid var(--gold2)}
-.mq-track{display:flex;gap:0;width:max-content;animation:mq 30s linear infinite}
-.mq-track span{font-family:Fraunces,serif;font-size:17px;letter-spacing:.14em;text-transform:uppercase;padding:0 26px;white-space:nowrap}
-.mq-track b{color:var(--plum)}
+/* premium reveal strip — straight, slow, secret-reveal sheen */
+.marquee{position:relative;background:linear-gradient(180deg,#2e0a24,#20051a 55%,#2e0a24);color:#f3dfc9;overflow:hidden;padding:26px 0;border-block:1px solid rgba(246,196,107,.35);clip-path:inset(0 50% 0 50%);transition:clip-path 1.6s cubic-bezier(.76,0,.24,1)}
+.marquee.in{clip-path:inset(0 0 0 0)}
+.marquee:before,.marquee:after{content:"";position:absolute;top:0;bottom:0;width:14vw;z-index:2;pointer-events:none}
+.marquee:before{left:0;background:linear-gradient(90deg,#20051a,transparent)}
+.marquee:after{right:0;background:linear-gradient(-90deg,#20051a,transparent)}
+.marquee .sheen{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(246,196,107,.16) 50%,transparent 58%);transform:translateX(-120%);animation:sheen 7s cubic-bezier(.76,0,.24,1) infinite}
+@keyframes sheen{0%,55%{transform:translateX(-120%)}88%,100%{transform:translateX(120%)}}
+.mq-track{display:flex;align-items:center;width:max-content;animation:mq 58s linear infinite;will-change:transform}
+.mq-item{display:inline-flex;align-items:baseline;gap:14px;padding:0 44px;white-space:nowrap;font-family:Fraunces,serif;font-size:clamp(19px,2vw,24px);font-weight:500;letter-spacing:.04em;color:#fff8ee}
+.mq-item em{font-style:italic;color:var(--gold)}
+.mq-item i{font-style:italic;font-size:12px;letter-spacing:.3em;color:rgba(246,196,107,.75)}
+.mq-item b{font-size:8px;color:var(--gold);transform:translateY(-3px)}
 @keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq-track,.marquee .sheen{animation:none}.marquee{clip-path:none}}
 /* sections */
 section{padding:118px 0}
 .sec-head{text-align:center;max-width:760px;margin:0 auto 64px}
@@ -135,7 +145,7 @@ section{padding:118px 0}
 <div class="scroll-cue">Scroll</div>
 </div>
 
-<div class="marquee" aria-hidden="true"><div class="mq-track" id="mq1"></div></div>
+<div class="marquee" aria-hidden="true"><div class="sheen"></div><div class="mq-track" id="mq1"></div></div>
 
 <section id="menu"><div class="wrap">
 <div class="sec-head reveal"><div class="eyebrow">Our Menu</div><h2>Four Unique <em>Experiences</em></h2><p>Hover or tap a panel — each collection carries its own character, from blistered stone-baked crusts to burgers smashed to order.</p></div>
@@ -375,7 +385,8 @@ const hb=document.getElementById("heroBg");
 addEventListener("mousemove",e=>{const x=(e.clientX/innerWidth-.5)*14,y=(e.clientY/innerHeight-.5)*10;hb.style.translate=`${-x}px ${-y}px`},{passive:true});
 /* marquee */
 const mqItems=["Stone-Baked Pizza","Fresh Pasta","Smash Burgers","Loaded Fries","Firth Park · Sheffield","Order on Uber Eats","Order on Foodhub"];
-const mqHTML=mqItems.map(t=>`<span>${t} <b>◆</b></span>`).join("");
+const mqHTML=mqItems.map((t,i)=>{const w=t.split(" ");const last=w.pop();return `<span class="mq-item"><i>0${i+1}</i><span>${w.join(" ")} <em>${last}</em></span><b>◆</b></span>`}).join("");
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");o.disconnect()}}),{threshold:0,rootMargin:"0px 0px -10% 0px"}).observe(document.querySelector(".marquee"));
 document.getElementById("mq1").innerHTML=mqHTML+mqHTML;
 /* panels */
 const panels=document.getElementById("panels");
