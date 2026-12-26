@@ -206,8 +206,13 @@ section{padding:118px 0}
 .order{background:linear-gradient(160deg,var(--deep),var(--night));color:#fff}
 .order .sec-head p{color:#cdb4c6}
 .order-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.order-card{border:1px solid rgba(246,196,107,.35);border-radius:26px;padding:52px 44px;background:rgba(255,255,255,.03);transition:.55s cubic-bezier(.22,1,.36,1);display:block}
-.order-card:hover{background:rgba(246,196,107,.09);transform:translateY(-8px);border-color:var(--gold)}
+.order-card{border:1px solid rgba(246,196,107,.35);border-radius:26px;padding:52px 44px;background:rgba(255,255,255,.03);transition:.55s cubic-bezier(.22,1,.36,1);display:block;position:relative;overflow:hidden}
+.order-card:before{content:"";position:absolute;inset:auto 0 0;height:0;background:var(--gold);transition:.55s cubic-bezier(.76,0,.24,1);z-index:0}
+.order-card:hover:before,.order-card:focus-visible:before{height:100%}
+.order-card>*{position:relative;z-index:1;transition:.45s}
+.order-card:hover,.order-card:focus-visible{transform:translateY(-8px);border-color:var(--gold);color:var(--night)}
+.order-card:hover p,.order-card:focus-visible p{color:#4a2438}
+.order-card:hover .cat,.order-card:hover .go,.order-card:focus-visible .cat,.order-card:focus-visible .go{color:var(--plum)}
 .order-card .cat{font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold)}
 .order-card h3{font-family:Fraunces,serif;font-weight:500;font-size:clamp(36px,4vw,54px);margin:16px 0 12px}
 .order-card p{color:#cdb4c6;line-height:1.75;max-width:420px}
