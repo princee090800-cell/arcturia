@@ -2061,5 +2061,79 @@ h2 em,.quote em{position:relative}
   targets.forEach(function(t){io.observe(t)});
 })();
 </script>
+
+<style id="opulent-fix-round3">
+/* Ticket flip: reverse is the SAME call/enquire icon, never a sparkle/blank */
+.ibo .ibo-logo .ibo-reverse{
+  background:radial-gradient(circle at 35% 30%,#17594D,#0C3932 68%,#071F1C)!important;
+}
+.ibo .ibo-ticket:first-child .ibo-reverse::after{
+  width:52%!important;height:52%!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EDC783' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6.2 2 2 0 0 1 5 4z'/%3E%3C/svg%3E")!important;
+}
+.ibo .ibo-ticket:last-child .ibo-reverse::after{
+  width:52%!important;height:52%!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EDC783' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 9.5h17M8 3v4M16 3v4M7.5 13.5h3M7.5 17h3M13.5 13.5h3'/%3E%3C/svg%3E")!important;
+}
+
+/* Enquiry section: compact, no longer covers the whole screen */
+#order.ibo{
+  grid-template-columns:55% 45%;
+  min-block-size:clamp(27.5rem,34vw,33.5rem);
+}
+.ibo .ibo-copy{
+  width:min(88%,42rem);
+  padding-block:clamp(2.4rem,3.6vw,3.6rem);
+}
+.ibo #ibo-heading{font-size:clamp(3.35rem,5.15vw,5.25rem);line-height:1.02}
+.ibo .ibo-intro{
+  font-size:clamp(.98rem,1.08vw,1.08rem);
+  margin-top:clamp(1.45rem,2vw,2rem);
+  max-width:46ch;
+}
+.ibo .ibo-tickets{gap:.8rem;margin-top:1.35rem}
+.ibo .ibo-ticket{--stub:2.75rem}
+.ibo .ibo-ticket-face{min-height:5.15rem}
+.ibo .ibo-type{gap:.68rem;padding:.72rem .25rem .72rem .85rem}
+.ibo .ibo-logo{inline-size:3.65rem}
+.ibo .ibo-action{font-size:.82rem;line-height:1.25}
+.ibo .ibo-name{
+  font-size:1.08rem;letter-spacing:-.025em;line-height:1.22;
+  white-space:nowrap;overflow:visible;
+}
+.ibo .ibo-bag{width:1.38rem}
+.ibo .ibo-label{font-size:.8rem}
+.ibo .ibo-ride{width:46px}
+
+@media(max-width:67rem) and (min-width:52.01rem){
+  #order.ibo{min-block-size:clamp(26rem,42vw,30rem)}
+  .ibo .ibo-copy{width:90%}
+  .ibo #ibo-heading{font-size:clamp(3rem,5.6vw,4rem)}
+}
+@media(max-width:52rem){
+  #order.ibo{
+    grid-template-columns:100%;
+    grid-template-rows:auto minmax(13rem,50vw,19rem);
+    min-block-size:0;
+  }
+  .ibo .ibo-copy{width:min(calc(100% - 2rem),36rem);padding:2rem 0 1.25rem}
+  .ibo #ibo-heading{font-size:clamp(2.85rem,12vw,3.85rem)}
+  .ibo .ibo-intro{font-size:.92rem;margin-top:1.15rem}
+  .ibo .ibo-tickets{margin-top:1rem;gap:.6rem}
+  .ibo .ibo-ticket{--stub:2rem}
+  .ibo .ibo-ticket-face{min-height:4.65rem}
+  .ibo .ibo-type{gap:.48rem;padding:.58rem .18rem .58rem .62rem}
+  .ibo .ibo-logo{inline-size:2.55rem}
+  .ibo .ibo-action{font-size:.68rem}
+  .ibo .ibo-name{font-size:.9rem;line-height:1.18;white-space:normal;overflow-wrap:normal}
+  .ibo .ibo-bag{width:1.1rem}
+}
+@media(max-width:380px){
+  .ibo .ibo-copy{width:calc(100% - 1.5rem)}
+  .ibo .ibo-logo{inline-size:2.35rem}
+  .ibo .ibo-name{font-size:.84rem}
+  .ibo .ibo-action{font-size:.64rem}
+}
+</style>
 </body>
 </html>
